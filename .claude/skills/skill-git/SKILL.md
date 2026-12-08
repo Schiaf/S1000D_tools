@@ -15,6 +15,7 @@ Analyser les changements git en cours, proposer un ou plusieurs commits cohéren
 - Ne jamais committer de fichiers sensibles (`.env`, `credentials*`, `*.pem`, `.claude/settings.local.json`) : les signaler et demander confirmation.
 - Ne jamais réécrire l'historique (`--amend`, `rebase`, `reset --hard`, `push --force`) sauf demande explicite.
 - Ne pas ajouter de contenu de message qui ne repose pas sur le diff réel.
+- Ne jamais ajouter de trailer `Co-Authored-By` ni de mention de Claude/IA dans un message de commit.
 - Stop après : messages committés (ou push autorisé et effectué) et résumé remis à l'utilisateur.
 
 # Procédure
@@ -28,7 +29,7 @@ Analyser les changements git en cours, proposer un ou plusieurs commits cohéren
    - Scope : optionnel, en minuscule, nom du module ou du microservice concerné.
    - Corps optionnel : 1 à 3 lignes en anglais simplifié expliquant le pourquoi, si non évident.
 6. Présenter le plan à l'utilisateur (format ci-dessous) et attendre sa validation. Proposer les modifications demandées avant de continuer.
-7. Après validation, pour chaque groupe : `git add <fichiers listés>` (chemins explicites), puis `git commit` avec le message via heredoc, en terminant le message par la ligne de co-auteur.
+7. Après validation, pour chaque groupe : `git add <fichiers listés>` (chemins explicites), puis `git commit` avec le message (titre + corps optionnel, sans trailer).
 8. Vérifier avec `git log --oneline -n <nombre de commits créés>` et `git status --short`.
 9. Pour pousser : demander une autorisation explicite. Ne pousser qu'après un « oui, push » clair.
 
@@ -51,12 +52,10 @@ Sensitive files detected: none
 Validate this plan? (yes / modify / cancel)
 ```
 
-Message final committé (fin de message obligatoire) :
+Message final committé :
 
 ```
 feat(auth): add token refresh
 
 Refresh expired tokens before API calls to avoid 401 errors.
-
-Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
 ```

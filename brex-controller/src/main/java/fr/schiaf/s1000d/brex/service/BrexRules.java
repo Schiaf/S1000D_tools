@@ -1,5 +1,6 @@
 package fr.schiaf.s1000d.brex.service;
 
+import fr.schiaf.s1000d.brex.report.Report.IncompleteRule;
 import fr.schiaf.s1000d.brex.report.Report.ReportError;
 import java.math.BigInteger;
 import java.util.List;
@@ -8,11 +9,13 @@ import net.sf.saxon.s9api.XPathExecutable;
 /**
  * Règles d'un BREX applicables en V1.
  *
- * @param checkable règles {@code structureObjectRule} contrôlables, dans l'ordre du BREX
- * @param ignored   nombre de règles non gérées en V1
- * @param errors    règles dont le {@code objectPath} n'est pas un XPath valide
+ * @param checkable  règles {@code structureObjectRule} contrôlables, dans l'ordre du BREX
+ * @param ignored    nombre de règles hors périmètre (flag inconnu, forme de valeur non gérée)
+ * @param incomplete règles flag 2 sans {@code objectValue}, non contrôlables
+ * @param errors     règles dont le {@code objectPath} n'est pas un XPath valide
  */
-record BrexRules(List<StructureRule> checkable, int ignored, List<ReportError> errors) {
+record BrexRules(List<StructureRule> checkable, int ignored, List<IncompleteRule> incomplete,
+        List<ReportError> errors) {
 
     /**
      * @param id         identifiant de la règle
@@ -21,7 +24,7 @@ record BrexRules(List<StructureRule> checkable, int ignored, List<ReportError> e
      * @param path       chemin XPath compilé
      * @param objectUse  usage décrit dans le BREX, ou {@code null}
      * @param severity   {@code brexSeverityLevel}, ou {@code null}
-     * @param values     valeurs autorisées
+     * @param values     valeurs autorisées, vide pour les flags 0 et 1
      */
     record StructureRule(
             String id,

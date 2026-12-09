@@ -3,6 +3,8 @@ package fr.schiaf.s1000d.brex.service;
 import static fr.schiaf.s1000d.brex.SampleFiles.BREX_BIKE;
 import static fr.schiaf.s1000d.brex.SampleFiles.BREX_PARENT;
 import static fr.schiaf.s1000d.brex.SampleFiles.DDN;
+import static fr.schiaf.s1000d.brex.SampleFiles.DM_BIKE_330;
+import static fr.schiaf.s1000d.brex.SampleFiles.DM_ERR_4;
 import static fr.schiaf.s1000d.brex.SampleFiles.DM_CONFORME;
 import static fr.schiaf.s1000d.brex.SampleFiles.DM_CONFORME_BIS;
 import static fr.schiaf.s1000d.brex.SampleFiles.DM_ERR_1;
@@ -27,18 +29,104 @@ class ControlServiceTest {
     private static final String DMC_ERR_1 = "DMC-ERR-AAA-D00-00-00-00AA-041A-A";
     private static final String DMC_ERR_2 = "DMC-ERR-AAA-D10-00-00-00AA-258A-A";
     private static final String DMC_ERR_3 = "DMC-ERR-AAA-D00-00-00-00AA-999A-A";
+    private static final String DMC_ERR_4 = "DMC-ERR-AAA-D00-00-00-00AA-330A-A";
     private static final String DMC_BIKE_042 = "DMC-S1000DBIKE-AAA-D00-00-00-00AA-042A-A";
 
     private final ControlService service = SampleFiles.controlService();
 
     @Test
-    void control_jeuBikeComplet_seulsLesTroisDmErrSontEnViolation() {
+    void control_jeuBikeComplet_seulsLesQuatreDmErrSontEnViolation() {
         Report report = service.control(SAMPLES);
 
         assertThat(report.violations()).extracting(Violation::dmc)
-                .containsOnly(DMC_ERR_1, DMC_ERR_2, DMC_ERR_3);
-        assertThat(report.summary().dmWithViolations()).isEqualTo(3);
+                .containsOnly(DMC_ERR_1, DMC_ERR_2, DMC_ERR_3, DMC_ERR_4);
+        assertThat(report.summary().dmWithViolations()).isEqualTo(4);
+        // 5 violations d'origine (ERR-1 à ERR-3) + modelIdentCode et orderedList d'ERR-4.
+        assertThat(report.summary().violations()).isEqualTo(7);
         assertThat(report.errors()).isEmpty();
+    }
+
+    @Test
+    void control_dmErr4OrderedListHorsDmDescriptif_violationForbiddenObjectSurLaListe(@TempDir Path folder)
+            throws IOException {
+        SampleFiles.copy(folder, BREX_BIKE, BREX_PARENT, DM_ERR_4);
+
+        Report report = service.control(folder);
+
+        assertThat(report.violations()).filteredOn(violation -> violation.rule().type().equals("forbiddenObject"))
+                .singleElement().satisfies(violation -> {
+                    assertThat(violation.dmc()).isEqualTo(DMC_ERR_4);
+                    assertThat(violation.rule().id()).isEqualTo("BIKE-BR-00059");
+                    assertThat(violation.rule().allowedObjectFlag()).isEqualTo("0");
+                    assertThat(violation.rule().allowedValues()).isNull();
+                    assertThat(violation.nodeXPath())
+                            .isEqualTo("/dmodule/content[1]/procedure[1]/mainProcedure[1]/proceduralStep[2]/orderedList[1]");
+                    assertThat(violation.actualValue()).isNull();
+                    assertThat(violation.message())
+                            .isEqualTo("Sequential (numbered) lists not allowed unless in descriptive data modules");
+                });
+    }
+
+    @Test
+    void control_dmBikeConforme_aucuneViolationDeRegleInterdite(@TempDir Path folder) throws IOException {
+        SampleFiles.copy(folder, BREX_BIKE, BREX_PARENT, DM_BIKE_330);
+
+        Report report = service.control(folder);
+
+        assertThat(report.violations()).isEmpty();
+        assertThat(report.errors()).isEmpty();
+    }
+
+    @Test
+    void control_regleFlag1SansNoeudCorrespondant_violationRequiredObject(@TempDir Path folder) throws IOException {
+        brexAvecRegleFlag1(folder, "//orderedList", "Procedural DM must contain a numbered list");
+        SampleFiles.copy(folder, BREX_PARENT, DM_BIKE_330);
+
+        Report report = service.control(folder);
+
+        assertThat(report.violations()).singleElement().satisfies(violation -> {
+            assertThat(violation.dmc()).isEqualTo("DMC-S1000DBIKE-AAA-D00-00-00-00AA-330A-A");
+            assertThat(violation.rule().type()).isEqualTo("requiredObject");
+            assertThat(violation.rule().id()).isEqualTo("BIKE-BR-TEST-1");
+            assertThat(violation.rule().allowedObjectFlag()).isEqualTo("1");
+            assertThat(violation.rule().allowedValues()).isNull();
+            assertThat(violation.nodeXPath()).isEqualTo("//orderedList");
+            assertThat(violation.actualValue()).isNull();
+            assertThat(violation.message()).isEqualTo("Procedural DM must contain a numbered list");
+        });
+    }
+
+    @Test
+    void control_regleFlag1SansObjectUse_messageParDefautObjetObligatoireAbsent(@TempDir Path folder)
+            throws IOException {
+        brexAvecRegleFlag1(folder, "//orderedList", null);
+        SampleFiles.copy(folder, BREX_PARENT, DM_BIKE_330);
+
+        Report report = service.control(folder);
+
+        assertThat(report.violations()).singleElement()
+                .extracting(Violation::message).isEqualTo("Objet obligatoire absent");
+    }
+
+    @Test
+    void control_regleFlag1AvecNoeudCorrespondant_aucuneViolationRequiredObject(@TempDir Path folder)
+            throws IOException {
+        brexAvecRegleFlag1(folder, "//orderedList", "Procedural DM must contain a numbered list");
+        SampleFiles.copy(folder, BREX_PARENT, DM_ERR_4);
+
+        Report report = service.control(folder);
+
+        assertThat(report.violations()).extracting(violation -> violation.rule().type())
+                .doesNotContain("requiredObject");
+    }
+
+    private static void brexAvecRegleFlag1(Path folder, String objectPath, String objectUse) throws IOException {
+        String use = objectUse == null ? "" : "<objectUse>" + objectUse + "</objectUse>";
+        String regle = "</structureObjectRule><structureObjectRule>"
+                + "<brDecisionRef brDecisionIdentNumber=\"BIKE-BR-TEST-1\"/>"
+                + "<objectPath allowedObjectFlag=\"1\">" + objectPath + "</objectPath>" + use;
+        SampleFiles.write(folder, BREX_BIKE, SampleFiles.read(BREX_BIKE).replaceFirst("</structureObjectRule>", regle
+                + "</structureObjectRule>"));
     }
 
     @Test
@@ -162,18 +250,27 @@ class ControlServiceTest {
     }
 
     @Test
-    void control_jeuBikeComplet_reglesNonControleesCompteesCommeIgnorees() {
+    void control_jeuBikeComplet_reglesHorsPerimetreEtIncompletesComptees() {
         Report report = service.control(SAMPLES);
 
-        // 182 règles interdites ou simplement autorisées (flag 0 ou 1) + 19 règles flag 2 sans objectValue.
-        assertThat(report.summary().rulesIgnored()).isEqualTo(201);
+        // Règles flag 2 dont la valeur est de forme 'pattern', non gérée.
+        assertThat(report.summary().rulesIgnored()).isEqualTo(10);
+        // 19 règles flag 2 sans objectValue, une entrée par BREX (1 Bike + 18 parent) malgré 112 DM contrôlés.
+        assertThat(report.summary().rulesIncomplete()).isEqualTo(19);
+        assertThat(report.incompleteRules()).hasSize(19)
+                .extracting(Report.IncompleteRule::reason).containsOnly("NO_OBJECT_VALUE");
+        assertThat(report.incompleteRules()).anySatisfy(rule -> {
+            assertThat(rule.brexDmc()).isEqualTo("DMC-S1000DBIKE-AAA-D00-00-00-00AA-022A-D");
+            assertThat(rule.id()).isEqualTo("BIKE-BR-00051");
+            assertThat(rule.objectPath()).isEqualTo("//@quantityUnitOfMeasure");
+        });
     }
 
     @Test
-    void control_regleFlag2SansObjectValue_compteeCommeIgnoreeEtNonControlee(@TempDir Path avant, @TempDir Path apres)
+    void control_regleFlag2SansObjectValue_compteeIncompleteEtNonControlee(@TempDir Path avant, @TempDir Path apres)
             throws IOException {
         SampleFiles.copy(avant, BREX_BIKE, BREX_PARENT, DM_ERR_1);
-        int ignoreesAvant = service.control(avant).summary().rulesIgnored();
+        Report rapportAvant = service.control(avant);
 
         // BIKE-BR-00052 n'a plus aucune valeur autorisée déclarée.
         String brexSansValeurs = SampleFiles.read(BREX_BIKE).replaceAll(
@@ -184,7 +281,12 @@ class ControlServiceTest {
 
         Report report = service.control(apres);
 
-        assertThat(report.summary().rulesIgnored()).isEqualTo(ignoreesAvant + 1);
+        assertThat(report.summary().rulesIncomplete()).isEqualTo(rapportAvant.summary().rulesIncomplete() + 1);
+        assertThat(report.summary().rulesIgnored()).isEqualTo(rapportAvant.summary().rulesIgnored());
+        assertThat(report.incompleteRules()).anySatisfy(rule -> {
+            assertThat(rule.id()).isEqualTo("BIKE-BR-00052");
+            assertThat(rule.reason()).isEqualTo("NO_OBJECT_VALUE");
+        });
         assertThat(report.violations()).isEmpty();
     }
 

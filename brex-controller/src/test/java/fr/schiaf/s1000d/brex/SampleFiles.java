@@ -23,6 +23,8 @@ public final class SampleFiles {
     public static final String DM_ERR_1 = "DMC-ERR-AAA-D00-00-00-00AA-041A-A_012-00_EN-US.XML";
     public static final String DM_ERR_2 = "DMC-ERR-AAA-D10-00-00-00AA-258A-A_011-00_EN-US.XML";
     public static final String DM_ERR_3 = "DMC-ERR-AAA-D00-00-00-00AA-999A-A_006-00_EN-US.XML";
+    public static final String DM_ERR_4 = "DMC-ERR-AAA-D00-00-00-00AA-330A-A_011-00_EN-US.XML";
+    public static final String DM_BIKE_330 = "DMC-S1000DBIKE-AAA-D00-00-00-00AA-330A-A_011-00_EN-US.XML";
     public static final String DDN = "DDN-S1000DBIKE-B6865-B6865-2024-00001.XML";
 
     private SampleFiles() {

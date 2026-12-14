@@ -12,6 +12,7 @@ import java.util.List;
  * @param violations   non-conformités BREX
  * @param errors       problèmes d'exécution (BREX introuvable, XML mal formé…)
  * @param skipped      fichiers XML qui ne sont pas des Data Modules
+ * @param incompleteRules règles BREX non contrôlables car incomplètes, une entrée par BREX
  */
 public record Report(
         Tool tool,
@@ -20,7 +21,8 @@ public record Report(
         Summary summary,
         List<Violation> violations,
         List<ReportError> errors,
-        List<SkippedFile> skipped) {
+        List<SkippedFile> skipped,
+        List<IncompleteRule> incompleteRules) {
 
     /**
      * @param name    nom de l'outil
@@ -37,6 +39,7 @@ public record Report(
      * @param errors           nombre d'erreurs
      * @param skipped          nombre de fichiers ignorés
      * @param rulesIgnored     règles BREX non gérées en V1 (flag autre que 2, forme de valeur inconnue)
+     * @param rulesIncomplete  règles BREX non contrôlables car incomplètes (flag 2 sans {@code objectValue})
      */
     public record Summary(
             int filesScanned,
@@ -45,7 +48,17 @@ public record Report(
             int violations,
             int errors,
             int skipped,
-            int rulesIgnored) {
+            int rulesIgnored,
+            int rulesIncomplete) {
+    }
+
+    /**
+     * @param brexDmc    code du BREX contenant la règle
+     * @param id         identifiant de la règle
+     * @param objectPath chemin XPath de la règle
+     * @param reason     motif, {@code NO_OBJECT_VALUE} pour une règle flag 2 sans {@code objectValue}
+     */
+    public record IncompleteRule(String brexDmc, String id, String objectPath, String reason) {
     }
 
     /**
@@ -72,12 +85,13 @@ public record Report(
     }
 
     /**
-     * @param type              type de contrôle
+     * @param type              {@code objectValue} (flag 2), {@code forbiddenObject} (flag 0) ou
+     *                          {@code requiredObject} (flag 1)
      * @param id                identifiant de la règle
      * @param allowedObjectFlag drapeau {@code allowedObjectFlag} de la règle
      * @param objectPath        chemin XPath de la règle
      * @param objectUse         usage décrit dans le BREX
-     * @param allowedValues     valeurs autorisées, telles que déclarées
+     * @param allowedValues     valeurs autorisées telles que déclarées, absent pour les flags 0 et 1
      */
     public record Rule(
             String type,

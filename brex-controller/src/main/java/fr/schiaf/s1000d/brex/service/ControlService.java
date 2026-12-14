@@ -1,6 +1,7 @@
 package fr.schiaf.s1000d.brex.service;
 
 import fr.schiaf.s1000d.brex.report.Report;
+import fr.schiaf.s1000d.brex.report.Report.IncompleteRule;
 import fr.schiaf.s1000d.brex.report.Report.ReportError;
 import fr.schiaf.s1000d.brex.report.Report.Summary;
 import fr.schiaf.s1000d.brex.report.Report.Tool;
@@ -53,6 +54,7 @@ public class ControlService {
         Map<String, BrexRules> rulesByBrex = new HashMap<>();
         List<Violation> violations = new ArrayList<>();
         List<ReportError> errors = new ArrayList<>(loaded.errors());
+        List<IncompleteRule> incompleteRules = new ArrayList<>();
         int dmChecked = 0;
         int dmWithViolations = 0;
         int rulesIgnored = 0;
@@ -75,6 +77,7 @@ public class ControlService {
                 rulesByBrex.put(brex.file(), rules);
                 errors.addAll(rules.errors());
                 rulesIgnored += rules.ignored();
+                incompleteRules.addAll(rules.incomplete());
             }
             CheckResult result = engine.check(dm, brex, rules);
             violations.addAll(result.violations());
@@ -87,9 +90,9 @@ public class ControlService {
         errors.sort(Comparator.comparing(ReportError::file));
 
         Summary summary = new Summary(loaded.filesScanned(), dmChecked, dmWithViolations, violations.size(),
-                errors.size(), loaded.skipped().size(), rulesIgnored);
+                errors.size(), loaded.skipped().size(), rulesIgnored, incompleteRules.size());
         return new Report(new Tool(TOOL_NAME, version), S1000D_ISSUE, folder.toAbsolutePath().normalize().toString(),
-                summary, violations, errors, loaded.skipped());
+                summary, violations, errors, loaded.skipped(), incompleteRules);
     }
 
     /**

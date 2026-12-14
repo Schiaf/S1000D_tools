@@ -1,5 +1,6 @@
 package fr.schiaf.s1000d.brex.service;
 
+import fr.schiaf.s1000d.brex.report.Report.IncompleteRule;
 import fr.schiaf.s1000d.brex.report.Report.ReportError;
 import fr.schiaf.s1000d.brex.report.Report.Rule;
 import fr.schiaf.s1000d.brex.report.Report.Violation;
@@ -28,8 +29,13 @@ public class BrexRuleEngine {
     record CheckResult(List<Violation> violations, List<ReportError> errors) {
     }
 
+    private static final String FLAG_FORBIDDEN = "0";
+    private static final String FLAG_REQUIRED = "1";
     private static final String FLAG_VALUES_ONLY = "2";
-    private static final String RULE_TYPE = "objectValue";
+    private static final String TYPE_VALUE = "objectValue";
+    private static final String TYPE_FORBIDDEN = "forbiddenObject";
+    private static final String TYPE_REQUIRED = "requiredObject";
+    private static final String REASON_NO_OBJECT_VALUE = "NO_OBJECT_VALUE";
 
     private final Processor processor;
 
@@ -41,15 +47,17 @@ public class BrexRuleEngine {
     }
 
     /**
-     * Extrait les {@code structureObjectRule} d'un BREX. Seules les règles {@code allowedObjectFlag="2"} dont
-     * toutes les valeurs sont {@code single} ou {@code range} sont contrôlables en V1.
+     * Extrait les {@code structureObjectRule} d'un BREX. Les flags 0 et 1 sont contrôlables ; le flag 2 l'est si toutes
+     * ses valeurs sont {@code single} ou {@code range}, et incomplet s'il n'a aucune {@code objectValue}.
+     * L'{@code objectValue} d'une règle flag 0 ou 1 est ignorée.
      *
      * @param brex Data Module BREX
-     * @return règles contrôlables, nombre de règles ignorées et règles invalides
+     * @return règles contrôlables, règles incomplètes, nombre de règles ignorées et règles invalides
      */
     BrexRules parse(DmFile brex) {
         XPathCompiler xpath = processor.newXPathCompiler();
         List<StructureRule> checkable = new ArrayList<>();
+        List<IncompleteRule> incomplete = new ArrayList<>();
         List<ReportError> errors = new ArrayList<>();
         int ignored = 0;
         try {
@@ -58,17 +66,24 @@ public class BrexRuleEngine {
                 index++;
                 XdmNode rule = (XdmNode) item;
                 XdmNode objectPath = (XdmNode) xpath.evaluateSingle("objectPath", rule);
-                List<AllowedValue> values = allowedValues(xpath, rule);
-                if (objectPath == null || !FLAG_VALUES_ONLY.equals(objectPath.attribute("allowedObjectFlag"))
-                        || values == null || values.isEmpty()) {
+                String flag = objectPath == null ? null : objectPath.attribute("allowedObjectFlag");
+                boolean valueFlag = FLAG_VALUES_ONLY.equals(flag);
+                List<AllowedValue> values = valueFlag ? allowedValues(xpath, rule) : List.of();
+                if (objectPath == null || !(valueFlag || FLAG_FORBIDDEN.equals(flag) || FLAG_REQUIRED.equals(flag))
+                        || values == null) {
                     ignored++;
                     continue;
                 }
                 String path = objectPath.getStringValue().strip();
+                String id = ruleId(xpath, rule, brex, index);
+                if (valueFlag && values.isEmpty()) {
+                    incomplete.add(new IncompleteRule(brex.code().toDmc(), id, path, REASON_NO_OBJECT_VALUE));
+                    continue;
+                }
                 try {
                     XPathExecutable compiled = xpath.compile(path);
-                    checkable.add(new StructureRule(ruleId(xpath, rule, brex, index), FLAG_VALUES_ONLY, path,
-                            compiled, textOrNull(xpath, rule, "normalize-space(objectUse)"),
+                    checkable.add(new StructureRule(id, flag, path, compiled,
+                            textOrNull(xpath, rule, "normalize-space(objectUse)"),
                             rule.attribute("brexSeverityLevel"), values));
                 } catch (SaxonApiException e) {
                     errors.add(new ReportError(brex.file(), brex.code().toDmc(), "BREX_RULE_INVALID",
@@ -78,7 +93,7 @@ public class BrexRuleEngine {
         } catch (SaxonApiException e) {
             errors.add(new ReportError(brex.file(), brex.code().toDmc(), "BREX_UNREADABLE", e.getMessage()));
         }
-        return new BrexRules(checkable, ignored, errors);
+        return new BrexRules(checkable, ignored, incomplete, errors);
     }
 
     /**
@@ -98,10 +113,26 @@ public class BrexRuleEngine {
                 XPathSelector selector = rule.path().load();
                 selector.setContextItem(dm.document());
                 XdmValue selected = selector.evaluate();
+                if (FLAG_REQUIRED.equals(rule.flag())) {
+                    if (selected.size() == 0) {
+                        violations.add(violation(dm, brex, rule, TYPE_REQUIRED, rule.objectPath(), null,
+                                "Objet obligatoire absent"));
+                    }
+                    continue;
+                }
                 for (XdmItem item : selected) {
+                    String nodePath = item instanceof XdmNode node
+                            ? Navigator.getPath(node.getUnderlyingNode())
+                            : rule.objectPath();
+                    if (FLAG_FORBIDDEN.equals(rule.flag())) {
+                        violations.add(violation(dm, brex, rule, TYPE_FORBIDDEN, nodePath, null,
+                                "Objet interdit"));
+                        continue;
+                    }
                     String value = item.getStringValue().strip();
                     if (rule.values().stream().noneMatch(allowed -> allowed.accepts(value))) {
-                        violations.add(violation(dm, brex, rule, item, value));
+                        violations.add(violation(dm, brex, rule, TYPE_VALUE, nodePath, value,
+                                "Valeur '" + value + "' non autorisée"));
                     }
                 }
             } catch (SaxonApiException e) {
@@ -112,16 +143,14 @@ public class BrexRuleEngine {
         return new CheckResult(violations, errors);
     }
 
-    private Violation violation(DmFile dm, DmFile brex, StructureRule rule, XdmItem item, String value) {
-        String nodeXPath = item instanceof XdmNode node
-                ? Navigator.getPath(node.getUnderlyingNode())
-                : rule.objectPath();
-        String message = rule.objectUse() != null
-                ? rule.objectUse()
-                : "Valeur '" + value + "' non autorisée";
-        List<String> allowed = rule.values().stream().map(AllowedValue::allowed).toList();
+    private Violation violation(DmFile dm, DmFile brex, StructureRule rule, String type, String nodeXPath,
+            String value, String defaultMessage) {
+        String message = rule.objectUse() != null ? rule.objectUse() : defaultMessage;
+        List<String> allowed = rule.values().isEmpty()
+                ? null
+                : rule.values().stream().map(AllowedValue::allowed).toList();
         return new Violation(dm.file(), dm.code().toDmc(), brex.code().toDmc(), brex.issue(),
-                new Rule(RULE_TYPE, rule.id(), rule.flag(), rule.objectPath(), rule.objectUse(), allowed),
+                new Rule(type, rule.id(), rule.flag(), rule.objectPath(), rule.objectUse(), allowed),
                 nodeXPath, value, rule.severity(), message);
     }
 

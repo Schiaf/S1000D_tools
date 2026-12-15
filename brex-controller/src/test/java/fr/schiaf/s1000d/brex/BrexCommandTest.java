@@ -66,6 +66,13 @@ class BrexCommandTest {
     }
 
     @Test
+    void execute_dmSansSchemaLocationEtAutreDmEnViolation_codeSortie2PrioritaireSur1() {
+        Path scenario = Path.of("src", "test", "resources", "contextrules", "dm-sans-schema-et-dm-ipd");
+
+        assertThat(run(scenario.toString()).exitCode()).isEqualTo(2);
+    }
+
+    @Test
     void run_exceptionInattendueDuControle_codeSortie2PlutotQueLeCodeDesViolations(@TempDir Path folder) {
         ControlService plantage = new ControlService(null, null, "test") {
             @Override

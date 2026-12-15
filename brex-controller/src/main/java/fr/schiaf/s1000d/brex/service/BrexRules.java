@@ -25,6 +25,8 @@ record BrexRules(List<StructureRule> checkable, int ignored, List<IncompleteRule
      * @param objectUse  usage décrit dans le BREX, ou {@code null}
      * @param severity   {@code brexSeverityLevel}, ou {@code null}
      * @param values     valeurs autorisées, vide pour les flags 0 et 1
+     * @param context    nom {@code .xsd} du {@code rulesContext} du bloc {@code contextRules} parent, ou {@code null}
+     *                   si la règle s'applique à tous les schémas
      */
     record StructureRule(
             String id,
@@ -33,7 +35,8 @@ record BrexRules(List<StructureRule> checkable, int ignored, List<IncompleteRule
             XPathExecutable path,
             String objectUse,
             String severity,
-            List<AllowedValue> values) {
+            List<AllowedValue> values,
+            String context) {
     }
 
     /**

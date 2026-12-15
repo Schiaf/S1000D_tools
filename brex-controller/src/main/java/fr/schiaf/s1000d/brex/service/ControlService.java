@@ -60,6 +60,11 @@ public class ControlService {
         int rulesIgnored = 0;
 
         for (DmFile dm : loaded.dms()) {
+            if (dm.schema() == null) {
+                errors.add(new ReportError(dm.file(), dm.code().toDmc(), "DM_SCHEMA_MISSING",
+                        "Aucun xsi:noNamespaceSchemaLocation sur l'élément racine du Data Module."));
+                continue;
+            }
             if (dm.brexRef() == null) {
                 errors.add(new ReportError(dm.file(), dm.code().toDmc(), "BREX_REF_MISSING",
                         "Aucun brexDmRef dans le Data Module."));

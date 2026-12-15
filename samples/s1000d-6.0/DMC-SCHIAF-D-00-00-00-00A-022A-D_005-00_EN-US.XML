@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dmodule xmlns:dc="http://www.purl.org/dc/elements/1.1/"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="http://www.s1000d.org/S1000D_6/xml_schema_flat/brex.xsd">
+	<identAndStatusSection>
+		<dmAddress>
+			<dmIdent>
+				<dmCode modelIdentCode="SCHIAF" systemDiffCode="D" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+				<language languageIsoCode="en" countryIsoCode="US"/>
+				<issueInfo issueNumber="005" inWork="00"/>
+			</dmIdent>
+			<dmAddressItems>
+				<issueDate day="14" month="03" year="2022"/>
+				<dmTitle>
+					<techName>AIRCRAFT-A</techName>
+					<infoName>COMPANY-A Business rules</infoName>
+				</dmTitle>
+			</dmAddressItems>
+		</dmAddress>
+		<dmStatus issueType="revised">
+			<security securityClassification="01"/>
+			<dataRestrictions>
+				<restrictionInstructions>
+					<dataDistribution/>
+				</restrictionInstructions>
+				<restrictionInfo>
+					<copyright>
+						<copyrightPara>This document is the intellectual property of COMPANY-A. It should not be used, copied, modified or disclosed without their prior approval. COMPANY-A Proprietary Data.</copyrightPara>
+					</copyright>
+				</restrictionInfo>
+			</dataRestrictions>
+			<responsiblePartnerCompany enterpriseCode="E0001">
+				<enterpriseName>COMPANY-A</enterpriseName>
+			</responsiblePartnerCompany>
+			<originator enterpriseCode="E0001">
+				<enterpriseName>COMPANY-A</enterpriseName>
+			</originator>
+			<applicCrossRefTableRef>
+				<dmRef>
+					<dmRefIdent>
+						<dmCode modelIdentCode="SCHIAF" systemDiffCode="D" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="00W" infoCodeVariant="A" itemLocationCode="A"/>
+					</dmRefIdent>
+				</dmRef>
+			</applicCrossRefTableRef>
+			<applic>
+				<displayText/>
+			</applic>
+			<techStandard>
+				<techPubBase>CTG 4.2</techPubBase>
+				<authorityExceptions/>
+				<authorityNotes/>
+			</techStandard>
+			<brexDmRef>
+				<dmRef>
+					<dmRefIdent>
+				<dmCode modelIdentCode="SCHIAF" systemDiffCode="D" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+					</dmRefIdent>
+				</dmRef>
+			</brexDmRef>
+			<qualityAssurance>
+				<firstVerification verificationType="ttandoo"/>
+			</qualityAssurance>
+			<reasonForUpdate id="rfu-001" updateReasonType="urt02" applicRefId="app-999">
+				<simplePara>Initial issue</simplePara>
+			</reasonForUpdate>
+		</dmStatus>
+	</identAndStatusSection>
+	<content>
+		<referencedApplicGroup>
+			<applic id="app-999">
+				<assert applicPropertyIdent="cnd5" applicPropertyType="condition" applicPropertyValues="val5"/>
+			</applic>
+		</referencedApplicGroup>
+		<brex>
+			<contextRules rulesContext="http://www.s1000d.org/S1000D_6/xml_schema_flat/ipd.xsd">
+				<structureObjectRuleGroup>
+					<structureObjectRule id="ORG-E0001-SDC-001_003">
+						<objectPath allowedObjectFlag="0">//dmIdent[../../dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmCode/@modelIdentCode="SCHIAF"]/dmCode[@systemDiffCode!="Z"]</objectPath>
+						<objectUse>ORG-E0001-SDC-001 : Tous les DM sous responsabilité COMPANY-A du fonds AIRCRAFT-A Export devront avoir un code System Difference Code égal à "Z" pour le type IPD.
+All DM under responsability of COMPANY-A for AIRCRAFT-A Export collection shall have a System Difference Code equals to "Z" for IPD.</objectUse>
+					</structureObjectRule>
+				</structureObjectRuleGroup>
+			</contextRules>
+			<contextRules rulesContext="http://www.s1000d.org/S1000D_6/xml_schema_flat/condcrossreftable.xsd">
+				<structureObjectRuleGroup>
+					<structureObjectRule id="ORG-E0001-CCT-010">
+						<objectPath allowedObjectFlag="0">//condTypeList[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]/condType[@id="ct7"]/enumeration[not(contains(@applicPropertyValues, "val11") and contains(@applicPropertyValues, "val12"))]</objectPath>
+						<objectUse>ORG-E0001-CCT-010 : Le type de condition "ct7" peut avoir les états "val11" ou "val12".
+Condition type "ct7" can have a status of "val11" or "val12".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-009">
+						<objectPath allowedObjectFlag="0">//condTypeList[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]/condType[@id="ct6"]/enumeration[not(contains(@applicPropertyValues, "val7") and contains(@applicPropertyValues, "val8") and contains(@applicPropertyValues, "val9") and contains(@applicPropertyValues, "val10"))]</objectPath>
+						<objectUse>ORG-E0001-CCT-009 : Le type de condition "ct6" peut avoir les états "val7", "val8", "val9" ou "val10".
+Condition type "ct6" can have a status of "val7", "val8", "val9" or "val10".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-008_001">
+						<objectPath allowedObjectFlag="0">//condTypeList[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]/condType[@id="ct5"]/enumeration[not(contains(@applicPropertyValues, "val5") and contains(@applicPropertyValues, "val6"))]</objectPath>
+						<objectUse>ORG-E0001-CCT-008 : Le type de condition "ct5" peut avoir un état "val5" ou "val6".
+Condition type "ct5" can have a status of "val5" or "val6".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-006_002">
+						<objectPath allowedObjectFlag="0">//condList[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]/cond[@condTypeRefId="ct4"]/name[not(.=("cnd1", "cnd2", "cnd3"))]</objectPath>
+						<objectUse>ORG-E0001-CCT-006 : Dans la CCT, seules 3 conditions de type « ct4 » doivent être créées : cnd1, cnd2, cnd3
+CCT should have Condition type "ct4" instancied as conditions "cnd1", "cnd2" and "cnd3".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-006_001">
+						<objectPath allowedObjectFlag="0">//condTypeList[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]/condType[@id="ct4"]/enumeration[not(contains(@applicPropertyValues, "0") and contains(@applicPropertyValues, "1"))]</objectPath>
+						<objectUse>ORG-E0001-CCT-006 : Le type de condition "ct4" peut avoir un état "0" (non applicable) ou "1" (applicable).
+Condition type "ct4" can have a status of "0" (not applicable) or "1" (applicable).</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-005">
+						<objectPath allowedObjectFlag="0">//condTypeList[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]/condType[@id="ct3"]/enumeration[not(contains(@applicPropertyValues, "val3") and contains(@applicPropertyValues, "val4") and contains(@applicPropertyValues, "val0"))]</objectPath>
+						<objectUse>ORG-E0001-CCT-005 : Le type de condition "ct3" peut avoir les états "val3", "val4" ou "val0".
+Condition type "ct3" can have a status of "val3", "val4" or "val0".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-004">
+						<objectPath allowedObjectFlag="0">//condTypeList[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]/condType[@id="ct2"]/enumeration[not(contains(@applicPropertyValues, "val1") and contains(@applicPropertyValues, "val2") and contains(@applicPropertyValues, "val0"))]</objectPath>
+						<objectUse>ORG-E0001-CCT-004 : Le type de condition "ct2" peut avoir les états "val1", "val2" ou "val0".
+Condition type "ct2" can have a status of "val1", "val2" or "val0".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-003_001">
+						<objectPath allowedObjectFlag="0">//condTypeList[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]/condType[@id="ct1"]/enumeration[not(contains(@applicPropertyValues, "val1") and contains(@applicPropertyValues, "val2") and contains(@applicPropertyValues, "val0"))]</objectPath>
+						<objectUse>ORG-E0001-CCT-003 : Le type de condition "ct1" peut avoir les états "val1", "val2" ou "val0".
+Condition type "ct1" can have a status of "val1", "val2" or "val0".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-002">
+						<objectPath allowedObjectFlag="1">//*[count(condTypeList/condType[@id="ct5"])!=0]</objectPath>
+						<objectUse>ORG-E0001-CCT-002 : Une révision documentaire doit être soumise au type de condition "ct5", qui doit être renseigné dans la CCT.
+Documentation revision should be submitted to conditionnal type "ct5", which should be set in CCT.</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-001_002">
+						<objectPath allowedObjectFlag="0">//condTypeList[ancestor::dmodule/identAndStatusSection[dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmAddress/dmIdent/dmCode/@itemLocationCode="A"]][not(condType/@id=("ct1", "ct2", "ct3", "ct4"))]</objectPath>
+						<objectUse>ORG-E0001-CCT-001 : Pour une configuration Avion, les types de Condition "ct1" (Bulletin de service), "ct2" (Fiche avion), "ct3" (Capacité fonctionnelle) et "ct4" (Niveaux de maintenance) doivent être définis dans la CCT.
+For Aircraft configuration, Conditionnal types "ct1" (Service bulletin), "ct2" (Aircraft datasheet), "ct3" (Functional capacity) and "ct4" (Maintennace levels) should be defined within CCT.</objectUse>
+					</structureObjectRule>
+				</structureObjectRuleGroup>
+			</contextRules>
+			<contextRules rulesContext="http://www.s1000d.org/S1000D_6/xml_schema_flat/appliccrossreftable.xsd">
+				<structureObjectRuleGroup>
+					<structureObjectRule id="ORG-E0001-ACT-006_002">
+						<objectPath allowedObjectFlag="0">//applicCrossRefTable[ancestor::dmodule//dmStatus[responsiblePartnerCompany/@enterpriseCode="E0001" and not(originator/@enterpriseCode="E0001")] and ancestor::dmodule//dmIdent/dmCode[@modelIdentCode="SCHIAF"]][not(ancestor::dmodule//dmIdent/dmCode/@itemLocationCode="A")][not(ancestor::dmodule//applicCrossRefTableCatalog) and not(condCrossRefTableRef/dmRef/dmRefIdent/dmCode[@modelIdentCode="SCHIAF" and @systemDiffCode="A" and @systemCode="00" and @subSystemCode="0" and @subSubSystemCode="0" and @assyCode="00" and @disassyCode="00" and @disassyCodeVariant="A" and @infoCode="00Q" and @infoCodeVariant="A" and @itemLocationCode="A"])]</objectPath>
+						<objectUse>ORG-E0001-ACT-006 : Une table ACT équipementier doit référencer la table CCT SCHIAF-A-00-00-00-00A-00QA-A.
+Table ACT of subcontractor should reference CCT table from COMPANY-A SCHIAF-A-00-00-00-00A-00QA-A.</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-003_006">
+						<objectPath allowedObjectFlag="0">//applicCrossRefTable[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and ancestor::dmodule//dmIdent/dmCode[@modelIdentCode="SCHIAF" and @itemLocationCode="A"] and not(ancestor::dmodule//applicCrossRefTableCatalog)][not(productCrossRefTableRef/dmRef/dmRefIdent/dmCode[@modelIdentCode="SCHIAF" and @systemDiffCode="D" and @systemCode="00" and @subSystemCode="0" and @subSubSystemCode="0" and @assyCode="00" and @disassyCode="00" and @disassyCodeVariant="A" and @infoCode="00P" and @infoCodeVariant="A" and @itemLocationCode="A"])]</objectPath>
+						<objectUse>ORG-E0001-ACT-003 : La table ACT doit référencer la table PCT SCHIAF-D-00-00-00-00A-00PA-A.
+ACT should reference table PCT SCHIAF-D-00-00-00-00A-00PA-A.</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-003_005">
+						<objectPath allowedObjectFlag="0">//applicCrossRefTable[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and ancestor::dmodule//dmIdent/dmCode[@modelIdentCode="SCHIAF" and @itemLocationCode="A"] and not(ancestor::dmodule//applicCrossRefTableCatalog)][not(condCrossRefTableRef/dmRef/dmRefIdent/dmCode[@modelIdentCode="SCHIAF" and @systemDiffCode="D" and @systemCode="00" and @subSystemCode="0" and @subSubSystemCode="0" and @assyCode="00" and @disassyCode="00" and @disassyCodeVariant="A" and @infoCode="00Q" and @infoCodeVariant="A" and @itemLocationCode="A"])]</objectPath>
+						<objectUse>ORG-E0001-ACT-003 : La table ACT doit référencer la table CCT SCHIAF-D-00-00-00-00A-00QA-A.
+ACT should reference table CCT SCHIAF-D-00-00-00-00A-00QA-A.</objectUse>
+					</structureObjectRule>
+				</structureObjectRuleGroup>
+			</contextRules>
+			<contextRules rulesContext="http://www.s1000d.org/S1000D_6/xml_schema_flat/prdcrossreftable.xsd">
+				<structureObjectRuleGroup>
+					<structureObjectRule id="ORG-E0001-ACT-001_005">
+						<objectPath allowedObjectFlag="0">//product[ancestor::dmodule/identAndStatusSection[dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmAddress/dmIdent/dmCode/@itemLocationCode="A"]][not(assign/@applicPropertyIdent="mfr")]</objectPath>
+						<objectUse>ORG-E0001-ACT-001 : Pour une configuration avion, la PCT doit définir la propriété primaire "mfr" (code fabricant) .
+For aircraft configuration, PCT should defined primary property "mfr" (manufacturer code).</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-001_004">
+						<objectPath allowedObjectFlag="0">//product[ancestor::dmodule/identAndStatusSection[dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmAddress/dmIdent/dmCode/@itemLocationCode="A"]][not(assign/@applicPropertyIdent="pnr")]</objectPath>
+						<objectUse>ORG-E0001-ACT-001 : Pour une configuration avion, la PCT doit définir la propriété primaire "pnr" (référence).
+For aircraft configuration, PCT should defined primary property "pnr" (reference).</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-001_003">
+						<objectPath allowedObjectFlag="0">//product[ancestor::dmodule/identAndStatusSection[dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmAddress/dmIdent/dmCode/@itemLocationCode="A"]][not(assign/@applicPropertyIdent="version")]</objectPath>
+						<objectUse>ORG-E0001-ACT-001 : Pour une configuration avion, la PCT doit définir la propriété primaire "version".
+For aircraft configuration, PCT should defined primary property "version".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-001_002">
+						<objectPath allowedObjectFlag="0">//product[ancestor::dmodule/identAndStatusSection[dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmAddress/dmIdent/dmCode/@itemLocationCode="A"]][not(assign/@applicPropertyIdent="confPrompt")]</objectPath>
+						<objectUse>ORG-E0001-ACT-001 : Pour une configuration avion, la PCT doit définir la propriété primaire "confPrompt" (Nom du produit pour la sélection lors du filtrage) : liste de valeurs qui sera donnée par le référentiel de configuration.
+For aircraft configuration, PCT should defined primary property "confPrompt" (Product name for selection at filtering) : list of values which will be proposed by the configuration repository.</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-001_001">
+						<objectPath allowedObjectFlag="0">//product[ancestor::dmodule/identAndStatusSection[dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmAddress/dmIdent/dmCode/@itemLocationCode="A"]][not(assign/@applicPropertyIdent="standard")]</objectPath>
+						<objectUse>ORG-E0001-ACT-001 : Pour une configuration avion, la PCT doit définir la propriété primaire "standard" (Standard technique) .
+For aircraft configuration, PCT should defined primary property "standard" (Standard technique).</objectUse>
+					</structureObjectRule>
+				</structureObjectRuleGroup>
+			</contextRules>
+			<contextRules>
+				<structureObjectRuleGroup>
+					<structureObjectRule id="ORG-E0001-SDC-001_007">
+						<objectPath allowedObjectFlag="2">//dmIdent[../../dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmCode/@modelIdentCode="SCHIAF" and not(identExtension/@extensionCode=("C1", "C2", "C3"))]/dmCode[not(ancestor::dmodule//content/illustratedPartsCatalog)][not(@infoCode=("051", "031", "056", "057", "058"))]/@systemDiffCode</objectPath>
+						<objectUse>ORG-E0001-SDC-001 : Tous les DM sous responsabilité COMPANY-A du fonds AIRCRAFT-A Export devront avoir un code System Difference Code égal à "A", "B", "C", "D", "E", "F", "G" pour les autres types.
+All DM under responsability of COMPANY-A for AIRCRAFT-A Export collection shall have a System Difference Code equals to "A", "B", "C", "D", "E", "F", "G" for other types.</objectUse>
+						<objectValue valueForm="range" valueAllowed="A~G" valueTailoring="lexical">A~G</objectValue>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-SDC-001_006">
+						<objectPath allowedObjectFlag="0">//dmIdent[../../dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmCode/@modelIdentCode="SCHIAF" and identExtension/@extensionCode="C3"]/dmCode[@infoCode=("051", "031", "056", "057", "058")][not(@systemDiffCode="Q")]</objectPath>
+						<objectUse>ORG-E0001-SDC-001 : Tous les DM sous responsabilité COMPANY-A du fonds AIRCRAFT-A Export devront avoir un code System Difference Code égal à "Q" pour le type Wiring Customer-3.
+All DM under responsability of COMPANY-A for AIRCRAFT-A Export collection shall have a System Difference Code equals to "Q" for type Wiring Customer-3.</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-SDC-001_005">
+						<objectPath allowedObjectFlag="0">//dmIdent[../../dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmCode/@modelIdentCode="SCHIAF" and identExtension/@extensionCode="C2"]/dmCode[@infoCode=("051", "031", "056", "057", "058")][not(@systemDiffCode="H")]</objectPath>
+						<objectUse>ORG-E0001-SDC-001 : Tous les DM sous responsabilité COMPANY-A du fonds AIRCRAFT-A Export devront avoir un code System Difference Code égal à "H" pour le type Wiring Customer-2.
+All DM under responsability of COMPANY-A for AIRCRAFT-A Export collection shall have a System Difference Code equals to "H" for type Wiring Customer-2.</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-SDC-001_004">
+						<objectPath allowedObjectFlag="0">//dmIdent[../../dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmCode/@modelIdentCode="SCHIAF" and identExtension/@extensionCode="C1"]/dmCode[@infoCode=("051", "031", "056", "057", "058")][not(@systemDiffCode="E")]</objectPath>
+						<objectUse>ORG-E0001-SDC-001 : Tous les DM sous responsabilité COMPANY-A du fonds AIRCRAFT-A Export devront avoir un code System Difference Code égal à "E" pour le type Wiring Customer-1.
+All DM under responsability of COMPANY-A for AIRCRAFT-A Export collection shall have a System Difference Code equals to "E" for type Wiring Customer-1.</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-RPC-001_002">
+						<objectPath allowedObjectFlag="0">//responsiblePartnerCompany[@enterpriseCode="E0001"]/enterpriseName[not(normalize-space(.)="COMPANY-A")]</objectPath>
+						<objectUse>ORG-E0001-RPC-001 : L’ensemble des Data Modules contenant de l’information sous responsabilité COMPANY-A devra avoir un code RPC égal à "D", le nom associé à ce code doit être "COMPANY-A".
+All Data Modules that contain informations under responsability of COMPANY-A shall have RPC code equals to "D", the name associated to this code shall be "COMPANY-A".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-RPC-001_001">
+						<objectPath allowedObjectFlag="0">//responsiblePartnerCompany[not(@enterpriseCode="E0001")]</objectPath>
+						<objectUse>ORG-E0001-RPC-001 : L’ensemble des Data Modules contenant de l’information sous responsabilité COMPANY-A devra avoir un code RPC égal à "D".
+All Data Modules that contain informations under responsability of COMPANY-A shall have a RPC code equals to "D".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-QTY-001">
+						<objectPath allowedObjectFlag="2">//quantityGroup[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]/@quantityUnitOfMeasure</objectPath>
+						<objectUse>ORG-E0001-QTY-001 : Les unités autorisées pour les quantités sont : "EA", longueurs : "km", "m", "mm", "in", "ft", "NM", surfaces : "m2", "mm2", volumes : "m3", "cm3", "l", masses : "kg", "g", couples : "N.m", vitesses : "km/h", "m/s", "kt", "ft/mn", "M", angles : "dega", "mina", "tr", temps : "j", "h", "min", "s", fréquences : "Hz", "kHz", "MHz", "GHz", débits : "kg/min", vitesses angulaires : "tr/min", "%", masses volumiques : "kg/m3", forces : "N", énergies : "J", puissances : "W", "kW", pressions : "Pa", "hPa", "MPa", "bar", intensités : "A", "mA", tensions : "V", "mV", résistances : "ohm", "Mohm", quantités électriques : "Ah", capacités : "uF", "nF", "mH", températures : "degC", "K"
+Allowed units for quantities are: "EA", length: "km", "m", "mm", "in", "ft", "NM", area: "m2", "mm2", volume: "m3", "cm3", "l", weight: "kg", "g", couple: "N.m", velocity: "km/h", "m/s", "kt", "ft/mn", "M", angle: "dega", "mina", "tr", time: "j", "h", "min", "s", frequency: "Hz", "kHz", "MHz", "GHz", flow: "kg/min", angular speed: "tr/min", "%", density: "kg/m3", force: "N", energy: "J", power: "W", "kW", pressure: "Pa", "hPa", "MPa", "bar", intensity: "A", "mA", voltage: "V", "mV", resistance: "ohm", "Mohm", electric quantity: "Ah", capacity: "uF", "nF", "mH", temperature: "degC", "K"</objectUse>
+						<objectValue valueForm="single" valueAllowed="EA" valueTailoring="lexical">Number of part / Nombre de pièces</objectValue>
+						<objectValue valueForm="single" valueAllowed="km" valueTailoring="lexical">Kilometer / Kilomètre</objectValue>
+						<objectValue valueForm="single" valueAllowed="m" valueTailoring="lexical">Meter / Mètre</objectValue>
+						<objectValue valueForm="single" valueAllowed="mm" valueTailoring="lexical">Millimeter / Millimètre</objectValue>
+						<objectValue valueForm="single" valueAllowed="in" valueTailoring="lexical">Inch / Pouce</objectValue>
+						<objectValue valueForm="single" valueAllowed="ft" valueTailoring="lexical">Foot / Pied</objectValue>
+						<objectValue valueForm="single" valueAllowed="NM" valueTailoring="lexical">Nautical Mile / Mile Marin</objectValue>
+						<objectValue valueForm="single" valueAllowed="m2" valueTailoring="lexical">Square Meter / Mètre carré</objectValue>
+						<objectValue valueForm="single" valueAllowed="mm2" valueTailoring="lexical">Square Millimeter / Millimètre carré</objectValue>
+						<objectValue valueForm="single" valueAllowed="m3" valueTailoring="lexical">Cubic Meter / Mètre cube</objectValue>
+						<objectValue valueForm="single" valueAllowed="cm3" valueTailoring="lexical">Cubic Centimeter / Centimètre cube</objectValue>
+						<objectValue valueForm="single" valueAllowed="l" valueTailoring="lexical">Liter / Litre</objectValue>
+						<objectValue valueForm="single" valueAllowed="kg" valueTailoring="lexical">Kilogram / Kilogramme</objectValue>
+						<objectValue valueForm="single" valueAllowed="g" valueTailoring="lexical">Gram / Gramme</objectValue>
+						<objectValue valueForm="single" valueAllowed="N.m" valueTailoring="lexical">Newton-Meter / Newton-Mètre</objectValue>
+						<objectValue valueForm="single" valueAllowed="km/h" valueTailoring="lexical">Kilometer/Hour / Kilomètre/Heure</objectValue>
+						<objectValue valueForm="single" valueAllowed="m/s" valueTailoring="lexical">Meter/Second / Mètre/Seconde</objectValue>
+						<objectValue valueForm="single" valueAllowed="kt" valueTailoring="lexical">kt</objectValue>
+						<objectValue valueForm="single" valueAllowed="ft/mn" valueTailoring="lexical">Feet/Minute / Pieds/Minute</objectValue>
+						<objectValue valueForm="single" valueAllowed="M" valueTailoring="lexical">Mach</objectValue>
+						<objectValue valueForm="single" valueAllowed="dega" valueTailoring="lexical">Angle Degree / Degré d'angle</objectValue>
+						<objectValue valueForm="single" valueAllowed="mina" valueTailoring="lexical">Arc Minute / Minute d'angle</objectValue>
+						<objectValue valueForm="single" valueAllowed="tr" valueTailoring="lexical">Turn / Tour</objectValue>
+						<objectValue valueForm="single" valueAllowed="j" valueTailoring="lexical">Day / Jour</objectValue>
+						<objectValue valueForm="single" valueAllowed="h" valueTailoring="lexical">Hour / Heure</objectValue>
+						<objectValue valueForm="single" valueAllowed="min" valueTailoring="lexical">Minute</objectValue>
+						<objectValue valueForm="single" valueAllowed="s" valueTailoring="lexical">Second / Seconde</objectValue>
+						<objectValue valueForm="single" valueAllowed="Hz" valueTailoring="lexical">Hertz</objectValue>
+						<objectValue valueForm="single" valueAllowed="kHz" valueTailoring="lexical">Kilo-Hertz</objectValue>
+						<objectValue valueForm="single" valueAllowed="MHz" valueTailoring="lexical">Mega-Hertz / Méga-Hertz</objectValue>
+						<objectValue valueForm="single" valueAllowed="GHz" valueTailoring="lexical">Giga-Hertz</objectValue>
+						<objectValue valueForm="single" valueAllowed="kg/min" valueTailoring="lexical">Kilogram/Minute / Kilogramme/Minute</objectValue>
+						<objectValue valueForm="single" valueAllowed="tr/min" valueTailoring="lexical">Turn/Minute / Tour/Minute</objectValue>
+						<objectValue valueForm="single" valueAllowed="%" valueTailoring="lexical">%</objectValue>
+						<objectValue valueForm="single" valueAllowed="kg/m3" valueTailoring="lexical">Kilogram/Cubic Meter / Kilogramme/Mètre cube</objectValue>
+						<objectValue valueForm="single" valueAllowed="N" valueTailoring="lexical">Newton</objectValue>
+						<objectValue valueForm="single" valueAllowed="J" valueTailoring="lexical">Joule</objectValue>
+						<objectValue valueForm="single" valueAllowed="W" valueTailoring="lexical">Watt</objectValue>
+						<objectValue valueForm="single" valueAllowed="kW" valueTailoring="lexical">Kilo-Watt</objectValue>
+						<objectValue valueForm="single" valueAllowed="Pa" valueTailoring="lexical">Pascal</objectValue>
+						<objectValue valueForm="single" valueAllowed="hPa" valueTailoring="lexical">Hecto-Pascal</objectValue>
+						<objectValue valueForm="single" valueAllowed="MPa" valueTailoring="lexical">Milli-Pascal</objectValue>
+						<objectValue valueForm="single" valueAllowed="bar" valueTailoring="lexical">Bar</objectValue>
+						<objectValue valueForm="single" valueAllowed="A" valueTailoring="lexical">Ampere / Ampère</objectValue>
+						<objectValue valueForm="single" valueAllowed="mA" valueTailoring="lexical">Milli-Ampere / Milli-Ampère</objectValue>
+						<objectValue valueForm="single" valueAllowed="V" valueTailoring="lexical">Volt</objectValue>
+						<objectValue valueForm="single" valueAllowed="mV" valueTailoring="lexical">Milli-Volt</objectValue>
+						<objectValue valueForm="single" valueAllowed="ohm" valueTailoring="lexical">Ohm</objectValue>
+						<objectValue valueForm="single" valueAllowed="Mohm" valueTailoring="lexical">Mega-Ohm / Méga-Ohm</objectValue>
+						<objectValue valueForm="single" valueAllowed="Ah" valueTailoring="lexical">Ampere-Hour / Ampère-Heure</objectValue>
+						<objectValue valueForm="single" valueAllowed="uF" valueTailoring="lexical">Micro-Farad</objectValue>
+						<objectValue valueForm="single" valueAllowed="nF" valueTailoring="lexical">Nano-Farad</objectValue>
+						<objectValue valueForm="single" valueAllowed="mH" valueTailoring="lexical">Milli-H</objectValue>
+						<objectValue valueForm="single" valueAllowed="degC" valueTailoring="lexical">Celcius</objectValue>
+						<objectValue valueForm="single" valueAllowed="K" valueTailoring="lexical">Kelvin</objectValue>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-PROT-002_002">
+						<objectPath allowedObjectFlag="0">//dmStatus[responsiblePartnerCompany/@enterpriseCode="E0001" and ..//dmIdent/dmCode/@modelIdentCode="SCHIAF"][not(contains(normalize-space(string-join(.//copyrightPara,' ')), "This document is the intellectual property of COMPANY-A. It should not be used, copied, modified or disclosed without their prior approval. COMPANY-A Proprietary Data."))]</objectPath>
+						<objectUse>ORG-E0001-PROT-002 : L’ensemble des DM contenant de l'information sous responsabilité COMPANY-A doit contenir la mention "This document is the intellectual property of COMPANY-A. It should not be used, copied, modified or disclosed without their prior approval. COMPANY-A Proprietary Data."
+All DM that contains information under COMPANY-A responsability shall contain the mention "This document is the intellectual property of COMPANY-A. It should not be used, copied, modified or disclosed without their prior approval. COMPANY-A Proprietary Data."</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-PROT-001">
+						<objectPath allowedObjectFlag="0">//exportControl[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]</objectPath>
+						<objectUse>ORG-E0001-PROT-001 : L’ensemble des DM contenant de l'information sous responsabilité COMPANY-A n'utilise pas de clause d'Export Control.
+All DM with information under COMPANY-A responsability shall not use Export Control clause.</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-MI-001_002">
+						<objectPath allowedObjectFlag="0">//dmIdent[../../dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and language/@languageIsoCode="en"]/dmCode[not(@modelIdentCode="SCHIAF")]</objectPath>
+						<objectUse>ORG-E0001-MI-001 : Tous les DM sous responsabilité COMPANY-A du fonds AIRCRAFT-A Export et rédigés exclusivement pour ce fonds devront avoir un  code Model Identifier égal à "SCHIAF".
+All DM under responsability of COMPANY-A for AIRCRAFT-A Export collection and written exclusively for this collection shall have a Model Identifier code equal to "SCHIAF".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-008_002">
+						<objectPath allowedObjectFlag="0">//applic[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]//assert[@applicPropertyType="condition" and @applicPropertyValues="val6"]</objectPath>
+						<objectUse>ORG-E0001-CCT-008 : Le type "condition" ne doit pas  être appliqué avec la valeur d'état "val6".
+Type "condition" should not be applied with status value "val6".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-CCT-003_002">
+						<objectPath allowedObjectFlag="0">//applic[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"]//assert[@applicPropertyType="condition" and @applicPropertyValues="val0"]</objectPath>
+						<objectUse>ORG-E0001-CCT-003 : Un type "condition" ne doit pas  être appliqué avec la valeur d'état "val0".
+Type "condition" should not be applied with status value "val0".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-005_004">
+						<objectPath allowedObjectFlag="0">//productCrossRefTableRef[ancestor::dmodule//dmStatus[responsiblePartnerCompany/@enterpriseCode="E0001" and not(originator/@enterpriseCode="E0001")] and ancestor::dmodule//dmAddress/dmIdent/dmCode[@modelIdentCode="SCHIAF" and not(@itemLocationCode="A")]]/dmRef/dmRefIdent/dmCode[not(@modelIdentCode="SCHIAF" and not(@systemDiffCode="D") and @systemCode="00" and @subSystemCode = "0" and @subSubSystemCode="0" and not(@assyCode="00") and @disassyCode="00" and @disassyCodeVariant="A" and @infoCode="00P" and @infoCodeVariant="A" and @itemLocationCode="A")]</objectPath>
+						<objectUse>ORG-E0001-ACT-005 : Une table ACT unique est définie pour chaque fabriquant équipementier. Elle doit référencer la table PCT SCHIAF-Y-00-00-XX-00A-00PA-A, les Y correspondant au RPC, XX prend la valeur "01", "02", ...
+An unique table ACT is defined for each subcontractor. It should reference table PCT SCHIAF-Y-00-00-XX-00A-00PA-A, Y is RPC. XX is value "01", "02", ...</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-003_004">
+						<objectPath allowedObjectFlag="0">//applicCrossRefTableRef[../responsiblePartnerCompany/@enterpriseCode="E0001" and ../../dmAddress/dmIdent/dmCode[@modelIdentCode="SCHIAF" and @itemLocationCode="A"]][not(../applicCrossRefTableCatalog)]/dmRef/dmRefIdent/dmCode[not(@modelIdentCode="SCHIAF" and @systemDiffCode="D" and @systemCode="00" and @subSystemCode="0" and @subSubSystemCode="0" and @assyCode="00" and @disassyCode="00" and @disassyCodeVariant="A" and @infoCode="00W" and @infoCodeVariant="A" and @itemLocationCode="A")]</objectPath>
+						<objectUse>ORG-E0001-ACT-003 : L'ACT doit être unique pour un avion. Les Data Modules sous responsabilité COMPANY-A, spécifiques ou contenant des informations spécifiques à une ou plusieurs configurations avion, doivent référencer ACT SCHIAF-D-00-00-00-00A-00WA-A.
+ACT should be unique for aircraft. Data Modules under COMPANY-A responsability, specific to or that contains informations specific to one or many aircraft configurations shall reference ACT SCHIAF-D-00-00-00-00A-00WA-A.</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-001_009">
+						<objectPath allowedObjectFlag="0">//assert[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"][starts-with(@applicPropertyIdent, "mfr")][not(@applicPropertyIdent="mfr")]</objectPath>
+						<objectUse>ORG-E0001-ACT-001 : La propriété de la PCT  "mfr" peut être utilisées dans les data modules en renseignant l’attribut @applicPropertyIdent de la balise /assert/ à "mfr".
+PCT property "mfr" can be used in data modules with attribute @applicPropertyIdent of element /assert/ set to "mfr".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-001_008">
+						<objectPath allowedObjectFlag="0">//assert[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"][starts-with(@applicPropertyIdent, "pnr")][not(@applicPropertyIdent="pnr")]</objectPath>
+						<objectUse>ORG-E0001-ACT-001 : La propriété de la PCT  "pnr" peut être utilisées dans les data modules en renseignant l’attribut @applicPropertyIdent de la balise /assert/ à "pnr".
+PCT property "pnr" can be used in data modules with attribute @applicPropertyIdent of element /assert/ set to "pnr".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-001_007">
+						<objectPath allowedObjectFlag="0">//assert[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"][@applicPropertyIdent="mfr"][not(@applicPropertyType="prodattr")]</objectPath>
+						<objectUse>ORG-E0001-ACT-001 : La propriété de la PCT  "mfr" peut être utilisées dans les data modules en renseignant l’attribut @applicPropertyIdent de la balise /assert/ à "mfr" et l'attribut @applicPropertyType à "prodattr".
+PCT property "mfr" can be used in data modules with attribute @applicPropertyIdent of element /assert/ set to "mfr" and attribute @applicPropertyType to "prodattr".</objectUse>
+					</structureObjectRule>
+					<structureObjectRule id="ORG-E0001-ACT-001_006">
+						<objectPath allowedObjectFlag="0">//assert[ancestor::dmodule//dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001"][@applicPropertyIdent="pnr"][not(@applicPropertyType="prodattr")]</objectPath>
+						<objectUse>ORG-E0001-ACT-001 : La propriété de la PCT  "pnr" peut être utilisées dans les data modules en renseignant l’attribut @applicPropertyIdent de la balise /assert/ à "pnr" et l'attribut @applicPropertyType à "prodattr".
+PCT property "pnr" can be used in data modules with attribute @applicPropertyIdent of element /assert/ set to "pnr" and attribute @applicPropertyType to "prodattr".</objectUse>
+					</structureObjectRule>
+				</structureObjectRuleGroup>
+			</contextRules>
+		</brex>
+	</content>
+</dmodule>

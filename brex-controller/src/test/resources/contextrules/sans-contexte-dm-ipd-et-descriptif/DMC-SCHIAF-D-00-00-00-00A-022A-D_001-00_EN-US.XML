@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmodule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.s1000d.org/S1000D_6/xml_schema_flat/brex.xsd">
+  <identAndStatusSection>
+    <dmAddress>
+      <dmIdent>
+        <dmCode modelIdentCode="SCHIAF" systemDiffCode="D" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+        <language languageIsoCode="en" countryIsoCode="US"/>
+        <issueInfo issueNumber="001" inWork="00"/>
+      </dmIdent>
+    </dmAddress>
+    <dmStatus>
+      <responsiblePartnerCompany enterpriseCode="E0000"/>
+      <brexDmRef><dmRef><dmRefIdent><dmCode modelIdentCode="SCHIAF" systemDiffCode="D" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/></dmRefIdent></dmRef></brexDmRef>
+    </dmStatus>
+  </identAndStatusSection>
+  <content>
+    <brex>
+      <contextRules>
+        <structureObjectRuleGroup>
+          <structureObjectRule>
+            <brDecisionRef brDecisionIdentNumber="ORG-E0001-SDC-001_003"/>
+            <objectPath allowedObjectFlag="0">//dmIdent[../../dmStatus/responsiblePartnerCompany/@enterpriseCode="E0001" and dmCode/@modelIdentCode="SCHIAF"]/dmCode[@systemDiffCode!="Z"]</objectPath>
+            <objectUse>ORG-E0001-SDC-001_003 : le System Difference Code doit valoir "Z".</objectUse>
+          </structureObjectRule>
+        </structureObjectRuleGroup>
+      </contextRules>
+    </brex>
+  </content>
+</dmodule>

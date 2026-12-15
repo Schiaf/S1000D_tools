@@ -30,6 +30,7 @@ class ControlServiceTest {
     private static final String DMC_ERR_2 = "DMC-ERR-AAA-D10-00-00-00AA-258A-A";
     private static final String DMC_ERR_3 = "DMC-ERR-AAA-D00-00-00-00AA-999A-A";
     private static final String DMC_ERR_4 = "DMC-ERR-AAA-D00-00-00-00AA-330A-A";
+    private static final String DMC_BREX_SCHIAF = "DMC-SCHIAF-D-00-00-00-00A-022A-D";
     private static final String DMC_BIKE_042 = "DMC-S1000DBIKE-AAA-D00-00-00-00AA-042A-A";
 
     private final ControlService service = SampleFiles.controlService();
@@ -38,11 +39,17 @@ class ControlServiceTest {
     void control_jeuBikeComplet_seulsLesQuatreDmErrSontEnViolation() {
         Report report = service.control(SAMPLES);
 
-        assertThat(report.violations()).extracting(Violation::dmc)
+        // Le BREX SCHIAF du dossier d'exemples est lui-même contrôlé et en violation de ses propres règles : il est
+        // exclu pour ne mesurer que le jeu Bike.
+        List<Violation> violationsBike = report.violations().stream()
+                .filter(violation -> !violation.dmc().equals(DMC_BREX_SCHIAF))
+                .toList();
+
+        assertThat(violationsBike).extracting(Violation::dmc)
                 .containsOnly(DMC_ERR_1, DMC_ERR_2, DMC_ERR_3, DMC_ERR_4);
-        assertThat(report.summary().dmWithViolations()).isEqualTo(4);
+        assertThat(violationsBike.stream().map(Violation::dmc).distinct().count()).isEqualTo(4);
         // 5 violations d'origine (ERR-1 à ERR-3) + modelIdentCode et orderedList d'ERR-4.
-        assertThat(report.summary().violations()).isEqualTo(7);
+        assertThat(violationsBike).hasSize(7);
         assertThat(report.errors()).isEmpty();
     }
 

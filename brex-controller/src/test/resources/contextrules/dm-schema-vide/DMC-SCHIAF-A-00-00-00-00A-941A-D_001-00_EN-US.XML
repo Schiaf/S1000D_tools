@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmodule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="">
+  <identAndStatusSection>
+    <dmAddress>
+      <dmIdent>
+        <dmCode modelIdentCode="SCHIAF" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="941" infoCodeVariant="A" itemLocationCode="D"/>
+        <language languageIsoCode="en" countryIsoCode="US"/>
+        <issueInfo issueNumber="001" inWork="00"/>
+      </dmIdent>
+    </dmAddress>
+    <dmStatus>
+      <responsiblePartnerCompany enterpriseCode="E0001"/>
+      <brexDmRef><dmRef><dmRefIdent><dmCode modelIdentCode="SCHIAF" systemDiffCode="D" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/></dmRefIdent></dmRef></brexDmRef>
+    </dmStatus>
+  </identAndStatusSection>
+  <content>
+    <illustratedPartsCatalog>
+      <figure id="fig-0001">
+        <title>Brake lever assembly</title>
+        <graphic id="gra-0001" infoEntityIdent="ICN-SCHIAF-A-001-00"/>
+      </figure>
+      <catalogSeqNumber systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" figureNumber="01" item="001">
+        <itemSeqNumber itemSeqNumberValue="001">
+          <quantityPerNextHigherAssy>1</quantityPerNextHigherAssy>
+          <partRef manufacturerCodeValue="E0001" partNumberValue="PN-BRAKE-LEVER-01"/>
+        </itemSeqNumber>
+      </catalogSeqNumber>
+    </illustratedPartsCatalog>
+  </content>
+</dmodule>

@@ -84,7 +84,8 @@ public class BrexRuleEngine {
                     XPathExecutable compiled = xpath.compile(path);
                     checkable.add(new StructureRule(id, flag, path, compiled,
                             textOrNull(xpath, rule, "normalize-space(objectUse)"),
-                            rule.attribute("brexSeverityLevel"), values));
+                            rule.attribute("brexSeverityLevel"), values,
+                            DmFile.schemaFileName(textOrNull(xpath, rule, "string(ancestor::contextRules[1]/@rulesContext)"))));
                 } catch (SaxonApiException e) {
                     errors.add(new ReportError(brex.file(), brex.code().toDmc(), "BREX_RULE_INVALID",
                             "objectPath invalide '" + path + "' : " + e.getMessage()));
@@ -109,6 +110,9 @@ public class BrexRuleEngine {
         List<ReportError> errors = new ArrayList<>();
         String dmc = dm.code().toDmc();
         for (StructureRule rule : rules.checkable()) {
+            if (rule.context() != null && !rule.context().equals(dm.schema())) {
+                continue;
+            }
             try {
                 XPathSelector selector = rule.path().load();
                 selector.setContextItem(dm.document());

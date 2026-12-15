@@ -18,6 +18,7 @@ import javax.xml.parsers.SAXParserFactory;
 import javax.xml.transform.sax.SAXSource;
 import net.sf.saxon.s9api.DocumentBuilder;
 import net.sf.saxon.s9api.Processor;
+import net.sf.saxon.s9api.QName;
 import net.sf.saxon.s9api.SaxonApiException;
 import net.sf.saxon.s9api.XPathCompiler;
 import net.sf.saxon.s9api.XdmItem;
@@ -37,6 +38,8 @@ public class DmCatalog {
     record Catalog(int filesScanned, List<DmFile> dms, List<ReportError> errors, List<SkippedFile> skipped) {
     }
 
+    private static final QName SCHEMA_LOCATION =
+            new QName("http://www.w3.org/2001/XMLSchema-instance", "noNamespaceSchemaLocation");
     private static final String IDENT_SECTION = "/dmodule/identAndStatusSection/";
     private static final Pattern DMC_IN_FILE_NAME = Pattern.compile("^(DMC-[^_.]+)", Pattern.CASE_INSENSITIVE);
 
@@ -106,8 +109,10 @@ public class DmCatalog {
             String country = ((XdmNode) languageNode).attribute("countryIsoCode");
             language = isoCode == null || country == null ? "" : isoCode + "-" + country;
         }
+        XdmNode root = (XdmNode) xpath.evaluateSingle("/*", document);
+        String schema = DmFile.schemaFileName(root.getAttributeValue(SCHEMA_LOCATION));
         return new DmFile(relative, document, DmCode.from(dmCodeNode),
-                brexNode == null ? null : DmCode.from((XdmNode) brexNode), issueNumber, inWork, language);
+                brexNode == null ? null : DmCode.from((XdmNode) brexNode), issueNumber, inWork, language, schema);
     }
 
     private XdmNode parse(Path path) throws IOException, SaxonApiException, SAXException,
